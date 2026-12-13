@@ -1,0 +1,5 @@
+The MIT license (LICENSE) covers this repository's scripts and documents.
+Files that change or derive from Telegram's code are under Telegram's license, GPL-2.0 (LICENSES/GPL-2.0.txt):
+  13.3.0/patches/ (see its README) and 13.3.0/controls/*.patch.
+Telegram's source: https://github.com/TelegramMessenger/telegram-macos (GPL-2.0).
+Not affiliated with Telegram or Apple.
