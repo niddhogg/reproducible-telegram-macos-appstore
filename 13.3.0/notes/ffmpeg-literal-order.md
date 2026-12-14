@@ -15,7 +15,7 @@ build (8-byte `.quad` literals, decoded back to the expressions):
 (512 - 4*7)|(32768*6 + 32768/2)|(8192 - 4*7)|(2048 - 4*7)|(32768 - 4*7)|(4096 - 4*7)|(8192*6 + 8192/2)|(64 - 4*7)|(1024 - 4*7)|(128 - 4*7)|(131072 - 4*7)|(131072*6 + 131072/2)|(16384*6 + 16384/2)|(2048*6 + 2048/2)|(16384 - 4*7)|(65536*6 + 65536/2)|(256 - 4*7)|(4096*6 + 4096/2)|(65536 - 4*7)|(32 - 4*7)
 ```
 
-The direct download (Stable channel) of the same version has another order (see telegram-macos-direct-repro): each build
+The direct download (Stable channel) of the same version has another order (see reproducible-telegram-macos-direct): each build
 of Telegram rolls its own.
 
 ## Steps

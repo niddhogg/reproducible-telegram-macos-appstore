@@ -13,7 +13,7 @@ Checked with [Reproducible IPA](https://github.com/niddhogg/reproducible-ipa):
 git clone https://github.com/niddhogg/reproducible-ipa ../reproducible-ipa
 ../reproducible-ipa/reproducible-ipa /Applications/Telegram.app 13.3.0/manifest.json
 ...
-MATCH: the App Store copy is the reference build 13.3.0 (283611) telegram-macos 7dde3d61f186f17a62daf8cefd0a431f800992e8 + telegram-ios 30eae38cf988f4c560f4b9e5c9401ef0b0bc530d (public) + six core files written by us to match the shipped app (the release pins f58daae7060b, not found on GitHub); recipe: telegram-macos-appstore-repro
+MATCH: the App Store copy is the reference build 13.3.0 (283611) telegram-macos 7dde3d61f186f17a62daf8cefd0a431f800992e8 + telegram-ios 30eae38cf988f4c560f4b9e5c9401ef0b0bc530d (public) + six core files written by us to match the shipped app (the release pins f58daae7060b, not found on GitHub); recipe: reproducible-telegram-macos-appstore
        except only the differences RULES allow.
 ```
 
@@ -88,7 +88,7 @@ result like everything else.
 - **The Swift compiler (step 8).** For some files Swift 6.2.3 gives slightly different machine code from run to run: a
   bounds check kept or removed, blocks in another order, another stack slot. The variation follows address randomization:
   with ASLR off the compiler became almost deterministic (tested on one file of the site build, see
-  telegram-macos-direct-repro's 13.3.0/notes/step.md); we did not identify the code responsible. In this build we know of
+  reproducible-telegram-macos-direct's 13.3.0/notes/step.md); we did not identify the code responsible. In this build we know of
   13 such objects in 9 files (both architectures counted apart); the site build's from-scratch rerun found 3 more varying
   objects (BusinessMessageController arm64, Postbox MessageHistoryViewState arm64, ProfileMusicAnalysis x86_64), so 14
   objects are known to vary in the site build, and at least 12 distinct files across both builds. Any archive gets some of
@@ -261,11 +261,11 @@ compared by content, all but the random names of the icons actool renders (rule 
 - `13.3.0/`: manifest, outputs, notes, `object-hashes.txt` (the hash of every compiled object of our matching build) (MIT); `13.3.0/patches/` and `13.3.0/controls/*.patch` change Telegram's code and are
   under Telegram's license, GPL-2.0 (see 13.3.0/patches/README.md).
 - The direct download from Telegram's site (Stable channel, Developer ID) of the same version:
-  [telegram-macos-direct-repro](https://github.com/niddhogg/telegram-macos-direct-repro).
+  [reproducible-telegram-macos-direct](https://github.com/niddhogg/reproducible-telegram-macos-direct).
 
 ## Related repositories
 
 - **[Reproducible IPA](https://github.com/niddhogg/reproducible-ipa)**: the tool and the overview: checks an App Store copy against a build from source, without decryption
-- **[telegram-ios-repro](https://github.com/niddhogg/telegram-ios-repro)**: Telegram for iPhone 13.5 with its Apple Watch app (and the Watch app's TDLib) rebuilt from source: MATCH
-- **telegram-macos-appstore-repro** (this one): Telegram for Mac 13.3.0, Mac App Store build, rebuilt from source (six core files reconstructed): MATCH
-- **[telegram-macos-direct-repro](https://github.com/niddhogg/telegram-macos-direct-repro)**: Telegram for Mac 13.3.0, the build from osx.telegram.org, rebuilt from source (six core files reconstructed, one function from spliced IR): MATCH
+- **[reproducible-telegram-ios](https://github.com/niddhogg/reproducible-telegram-ios)**: Telegram for iPhone 13.5 with its Apple Watch app (and the Watch app's TDLib) rebuilt from source: MATCH
+- **reproducible-telegram-macos-appstore** (this one): Telegram for Mac 13.3.0, Mac App Store build, rebuilt from source (six core files reconstructed): MATCH
+- **[reproducible-telegram-macos-direct](https://github.com/niddhogg/reproducible-telegram-macos-direct)**: Telegram for Mac 13.3.0, the build from osx.telegram.org, rebuilt from source (six core files reconstructed, one function from spliced IR): MATCH

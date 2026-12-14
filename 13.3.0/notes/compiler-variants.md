@@ -3,7 +3,7 @@
 Swift 6.2.3 (Xcode 26.2) does not always give the same machine code for the same compile command: for some functions the
 block layout, a removed bounds check or a stack slot changes from run to run. The variation follows address randomization:
 with ASLR off the compiler became almost deterministic (tested on one file of the site build, see
-telegram-macos-direct-repro's 13.3.0/notes/step.md); we did not identify the code responsible. For these files the archive build gives one of several variants, and the
+reproducible-telegram-macos-direct's 13.3.0/notes/step.md); we did not identify the code responsible. For these files the archive build gives one of several variants, and the
 App Store binary has one particular variant.
 
 `scripts/variants.sh` (step 8 of the recipe) does all of the below: it compares every object of the archive with
