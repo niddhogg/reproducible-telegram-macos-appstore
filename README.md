@@ -7,6 +7,13 @@ size fields and SharedCore's LC_UUID.
 
 Not affiliated with Telegram or Apple.
 
+| | Result |
+|---|---|
+| Whole app, 45 Mach-O files, 62 architecture slices (16 Telegram executables, 29 Apple Swift libraries) | MATCH: [13.3.0/expected-output.txt](13.3.0/expected-output.txt) |
+| Every code page of every executable | identical, all 62 slices (headers differ only in the signature size fields, SharedCore also in LC_UUID) |
+| Files byte-identical | 267 of 350 (the rest differ only where the rules allow) |
+| Second opinion, Apple's tools only (`crosscheck.sh`) | agrees: [13.3.0/crosscheck-output.txt](13.3.0/crosscheck-output.txt) |
+
 Checked with [Reproducible IPA](https://github.com/niddhogg/reproducible-ipa):
 
 ```
